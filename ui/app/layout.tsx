@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { areal, mono } from "./components/portfolio/font-faces";
 import "./globals.css";
-import FloatingNav from "@/app/components/ui/floating-nav";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "George Garzon Portfolio",
-  description: "Built on Next.js",
+  description: "George Garzon builds web, mobile, and AI products. Selected work, independent apps, and notes on making software.",
 };
 
 export default function RootLayout({
@@ -24,11 +13,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.documentElement.classList.toggle('dark',t==='dark')}}catch(e){}` }} /></head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6`}
+        className={`${areal.variable} ${mono.variable} min-h-screen bg-background font-sans antialiased`}
       >
-      <FloatingNav/>
         {children}
       </body>
     </html>

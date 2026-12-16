@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function BurnCampLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <main className="min-h-[70dvh]">
+        <div className="pf-app-detail">
             <nav className="mb-16 flex items-center justify-between border-b pb-4">
                 <Link href="/apps/burn-camp/landing" className="font-semibold tracking-tight">
                     Burn Camp
@@ -15,6 +15,6 @@ export default function BurnCampLayout({ children }: Readonly<{ children: React.
                 </div>
             </nav>
             {children}
-        </main>
+        </div>
     );
 }
