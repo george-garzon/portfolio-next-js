@@ -15,22 +15,10 @@ import FloatingNav from "@/app/components/ui/floating-nav";
 import { EasterEggs } from "./easter-eggs";
 
 function Contacts() {
-  const [copied, setCopied] = useState(false);
-  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (timeout.current) clearTimeout(timeout.current); }, []);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      if (timeout.current) clearTimeout(timeout.current);
-      timeout.current = setTimeout(() => setCopied(false), 2200);
-    } catch { window.location.href = `mailto:${email}`; }
-  }
   return <Highlight className="pf-contacts">
-    <button type="button" data-highlight-item="" onClick={copy} aria-label={copied ? "Email copied" : `Copy ${email}`} title={copied ? "Copied!" : email}><Icon name={copied ? "IconCheckmark1" : "IconEmail1"} size="md" /></button>
+    <a data-highlight-item="" href={`mailto:${email}`} aria-label={`Email ${email}`} title={email}><Icon name="IconEmail1" size="md" /></a>
     <a data-highlight-item="" href="https://github.com/george-garzon" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Icon name="IconGithub" size="md" /></a>
     <a data-highlight-item="" href="https://linkedin.com/in/georgegarzon" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Icon name="IconLinkedin" size="md" /></a>
-    <span className="sr-only" role="status">{copied ? "Email copied to clipboard" : ""}</span>
   </Highlight>;
 }
 

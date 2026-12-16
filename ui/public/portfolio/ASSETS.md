@@ -14,3 +14,7 @@ Locally served assets gathered for the portfolio. Large project icons are reduce
 - `experiments/`: captures of the isolated component demos, not production customer data.
 
 The WoW badge links to the official game site. Internal services retain text-only previews when no usable product screenshot is available.
+
+- `studies/contravest-courtyard.png`: copied from ContraVest’s `public/hero/addison_gateway_pool_courtyard.png` for its image-reveal study.
+- `studies/envelope/`: Wedding Services’ original `public/images/envelope` cover, lining/flap mask, and shadow artwork.
+- `studies/homeport/`: Homeport’s `public/cabin_styles/rccl` Oceanview and Balcony demonstration images.

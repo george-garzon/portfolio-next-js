@@ -3,6 +3,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { onTv } from "./embedded";
 
 export const discoveries = {
+  soon: { name: "Hard hat", hint: "Tap a Soon badge. Work in progress." },
   photo: { name: "A little hello", hint: "Tap my photo." },
   clock: { name: "Time around the world", hint: "Look a little closer at the footer clock." },
   slow: { name: "Slow motion", hint: "Hold Shift while moving between image previews. On touch, hold a preview and rest a second finger." },
