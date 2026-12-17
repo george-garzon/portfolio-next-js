@@ -57,6 +57,5 @@ ${experimentStyling(experiment.slug)}
 
 This is a record of how I built the component in its original app. The source is shown for reference and adaptation; it is not distributed as an installable component package.`}/>
     </> : <ExperimentDemo slug={experiment.slug} />}
-    {!("project" in experiment) && <p className="pf-attribution">Adapted from <a href={`https://chroxify.com/crafts/${experiment.slug}`} target="_blank" rel="noreferrer">Christo Todorov’s interface studies</a>.</p>}
   </article>;
 }

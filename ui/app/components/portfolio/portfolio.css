@@ -164,8 +164,6 @@ button.pf-section-link { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-shell *, .portfolio-shell *::before, .portfolio-shell *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
-.pf-attribution { margin-top: 32px; font-size: 13px; color: var(--fg-2); }
-.pf-attribution a { text-decoration: underline; text-underline-offset: 3px; }
 .pf-work-links { display: flex; gap: 20px; align-items: center; margin-top: 24px; }
 .pf-work-links .pf-back { margin-bottom: 0; }
 .pf-inline-code { font-size: .92em; padding: 1px 4px; border-radius: 5px; background: var(--bg-2); }

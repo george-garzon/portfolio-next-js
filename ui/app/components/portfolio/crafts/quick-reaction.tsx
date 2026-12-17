@@ -1,5 +1,4 @@
 "use client";
-/* Adapted from chroxify/website, commit 4901fdd. */
 import { motion, useReducedMotion } from "framer-motion";
 import { type KeyboardEvent, type MouseEvent, useRef, useState } from "react";
 import { DemoFrame } from "../demo-frame";

@@ -1,5 +1,4 @@
 "use client";
-/* Adapted from chroxify/website, commit 4901fdd. */
 import { motion } from "framer-motion";
 import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DemoFrame } from "../demo-frame";

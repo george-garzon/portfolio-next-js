@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Sized local images preserve the reference crops and animated previews. */
 "use client";
-/* Adapted from chroxify/website, commit 4901fdd. */
 import { lazy, type ReactNode, type RefObject, Suspense, useCallback, useSyncExternalStore, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createPortal } from "react-dom";

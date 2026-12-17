@@ -1,5 +1,4 @@
 "use client";
-/* Adapted from chroxify/website, commit 4901fdd. */
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DemoFrame } from "../demo-frame";

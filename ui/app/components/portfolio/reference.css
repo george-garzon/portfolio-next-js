@@ -1,4 +1,4 @@
-/* Adapted from chroxify/website, commit 4901fdd. Scoped to portfolio routes. */
+/* Portfolio styles, scoped to portfolio routes. */
 @scope (.portfolio-shell) {
 
 
@@ -2003,7 +2003,7 @@ li[data-done] .eggs-tick {
     break-after: avoid;
   }
   main::after {
-    content: "Printed from chroxify.com. Thanks for keeping a copy.";
+    content: "Printed from George Garzon’s portfolio. Thanks for keeping a copy.";
     display: block;
     margin-top: 3rem;
     font-size: var(--text-xs);

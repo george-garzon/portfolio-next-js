@@ -1,5 +1,4 @@
 "use client";
-/* Adapted from chroxify/website, commit 4901fdd. */
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { found } from "./eggs";

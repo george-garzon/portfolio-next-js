@@ -1,5 +1,4 @@
 "use client";
-/* Adapted from chroxify/website, commit 4901fdd. */
 import { type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "./navigation";
 import { Code, Kbd, TextLink } from "./primitives";
