@@ -54,7 +54,7 @@ export function Identity() {
   }, []);
   return <><div ref={marker} aria-hidden /><div ref={root} className="identity pf-identity arrive">
     <Link href="/" className="pf-identity-link" aria-label="George Garzon, back to top" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }}>
-      <span key={waves} className={`pf-avatar-wrap ${waves ? "pf-wave" : ""}`} onClick={() => { setWaves(n => n + 1); found("photo"); }}><img className="pf-avatar" src="/headshot.jpg" alt="" width={38} height={38} fetchPriority="high" /></span>
+      <span key={waves} className={`pf-avatar-wrap ${waves ? "pf-wave" : ""}`} onClick={() => { setWaves(n => n + 1); found("photo"); }}><img className="pf-avatar" src="/headshot.png" alt="" width={38} height={38} fetchPriority="high" /></span>
       <span className="pf-identity-words"><h1>George Garzon</h1><span className="pf-subtitle">Full-stack engineer & builder</span></span>
     </Link>
     <Contacts />
@@ -86,11 +86,11 @@ export default function PortfolioShell({ children, className }: { children: Reac
     <header className="site-header pf-header">
       <div className="header-blur" aria-hidden>{Array.from({ length: 9 }, (_, i) => <div key={i} />)}</div>
       <div className="pf-column pf-header-inner">
-        {pathname !== "/" && <><Link href="/" className="pf-header-name"><img src="/headshot.jpg" alt="" width={22} height={22} /><span>George Garzon</span></Link><Contacts /></>}
+        {pathname !== "/" && <><Link href="/" className="pf-header-name"><img src="/headshot.png" alt="" width={22} height={22} /><span>George Garzon</span></Link><Contacts /></>}
       </div>
     </header>
     <main id="main" tabIndex={-1} className={`pf-column pf-main ${pathname === "/" ? "pf-main-home" : ""}`}>{children}</main>
-    <footer className="pf-footer pf-column"><div className="pf-footer-meta"><Clock /><a className="pf-playing" href="https://worldofwarcraft.blizzard.com/en-us/" target="_blank" rel="noreferrer" aria-label="Currently playing World of Warcraft — WoW forever"><img src="/portfolio/marks/wow.png" alt="" width={18} height={18}/><span>Currently playing <strong>WoW forever</strong></span><span aria-hidden>↗</span></a></div><div className="pf-footer-links"><Link href="/" className="pf-footer-home">Home</Link><DiscoveryCounter /></div></footer>
+    <footer className="pf-footer pf-column"><div className="pf-footer-meta"><Clock /></div><div className="pf-footer-links"><Link href="/" className="pf-footer-home">Home</Link><DiscoveryCounter /></div></footer>
     <FloatingNav />
     <EasterEggs />
     <Screensaver />

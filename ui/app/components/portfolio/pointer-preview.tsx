@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Sized local images preserve the reference crops and animated previews. */
 "use client";
 /* Adapted from chroxify/website, commit 4901fdd. */
-import { lazy, type ReactNode, type RefObject, Suspense, useCallback, useSyncExternalStore, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, type ReactNode, type RefObject, Suspense, useCallback, useSyncExternalStore, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createPortal } from "react-dom";
 import { useHydrated } from "./hydrated";
@@ -49,7 +49,9 @@ export function PointerPreview({
      `site`: a page screenshot, cropped from the top, with a caption. */
   variant: "still" | "site";
 }) {
-  const card = useRef<HTMLDivElement>(null);
+  // A portal can replace its DOM node during client navigation. Track the
+  // mounted node so positioning listeners never keep moving a detached card.
+  const [card, setCard] = useState<HTMLDivElement | null>(null);
   const [active, setActiveState] = useState<string | null>(null);
   const [armed, setArmed] = useState(false);
   const [displayed, setDisplayed] = useState<string | null>(items[0]?.key ?? null);
@@ -92,7 +94,7 @@ export function PointerPreview({
 
   useEffect(() => {
     const root = list.current;
-    const el = card.current;
+    const el = card;
     if (!hydrated || !root || !el || !canHover) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -123,6 +125,8 @@ export function PointerPreview({
       if (!shown) {
         at.x = target.x;
         at.y = target.y;
+        // Position the current card before React makes it visible.
+        el.style.translate = `${at.x}px ${at.y}px`;
         shown = true;
       }
       setActive(row?.dataset.preview ?? null);
@@ -173,11 +177,11 @@ export function PointerPreview({
       root.removeEventListener("click", onClick, true);
       window.removeEventListener("scroll", onLeave);
     };
-  }, [hydrated, list, canHover, variant, setActive]);
+  }, [hydrated, list, card, canHover, variant, setActive]);
 
   useEffect(() => {
     const root = list.current;
-    const el = card.current;
+    const el = card;
     if (!hydrated || !root || !el || mode !== "touch") return;
     root.setAttribute("data-peek", "");
     let press: { id: number; from: Point; timer: number } | null = null;
@@ -305,7 +309,7 @@ export function PointerPreview({
       root.removeEventListener("click", onClick, true);
       root.removeEventListener("contextmenu", onMenu);
     };
-  }, [hydrated, list, mode, setActive]);
+  }, [hydrated, list, card, mode, setActive]);
 
   const open = active !== null && items.some((item) => item.key === active);
   const displayItem = shownItems.find(item => item.key === displayed);
@@ -315,7 +319,7 @@ export function PointerPreview({
   if (!hydrated || mode === null) return null;
   return createPortal(
     <div
-      ref={card}
+      ref={setCard}
       aria-hidden
       data-open={open ? "" : undefined}
       data-text-only={variant === "site" && !displayItem?.src ? "" : undefined}
