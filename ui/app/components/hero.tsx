@@ -29,7 +29,7 @@ export default function Hero() {
 
                         <FadeIn>
               <span className="relative flex shrink-0 overflow-hidden rounded-full size-28 border">
-                <img className="aspect-square w-full h-full" src="/headshot.jpg" alt="Me" />
+                <img className="aspect-square w-full h-full" src="/headshot.png" alt="Me" />
               </span>
                         </FadeIn>
                     </div>

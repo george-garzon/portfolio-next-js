@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function InstadlLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <main className="min-h-[70dvh]">
+        <div className="pf-app-detail">
             <nav className="mb-16 flex items-center justify-between border-b pb-4">
                 <Link href="/apps/instadl/landing" className="font-semibold tracking-tight">
                     InstaDL
@@ -14,6 +14,6 @@ export default function InstadlLayout({ children }: Readonly<{ children: React.R
                 </div>
             </nav>
             {children}
-        </main>
+        </div>
     );
 }
