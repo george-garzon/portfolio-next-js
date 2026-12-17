@@ -1,0 +1,135 @@
+@theme inline {
+
+
+  --color-background: var(--background);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-4: var(--bg-4);
+  --color-fg-1: var(--fg-1);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-bg-a1: var(--bg-a1);
+  --color-bg-a2: var(--bg-a2);
+  --color-bg-a3: var(--bg-a3);
+  --color-bg-a4: var(--bg-a4);
+  --color-fg-a1: var(--fg-a1);
+  --color-fg-a2: var(--fg-a2);
+  --color-fg-a3: var(--fg-a3);
+  --color-fg-a4: var(--fg-a4);
+  --color-primary-1: var(--primary-1);
+  --color-primary-2: var(--primary-2);
+  --color-primary-3: var(--primary-3);
+  --color-primary-4: var(--primary-4);
+  --color-primary-5: var(--primary-5);
+  --color-primary-a1: var(--primary-a1);
+  --color-primary-a2: var(--primary-a2);
+  --color-primary-a3: var(--primary-a3);
+  --color-primary-a4: var(--primary-a4);
+  --color-primary-text: var(--primary-text);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+
+
+  --shadow-hairline: var(--hairline-shadow);
+  --shadow-raised: var(--raised-shadow);
+  --shadow-control: var(--control-shadow);
+  --shadow-hover: var(--hover-shadow);
+  --radius-pill: 9999px;
+  --radius-surface: 1.25rem;
+  --radius-nested: 0.875rem;
+  --radius-inline: 0.3125rem;
+  --text-2xs: 0.75rem;
+}
+@utility column {
+  /* In landscape on a notched phone the column also clears the notch and
+     the rounded corners (index.html sets viewport-fit=cover). */
+  width: min(100% - 2 * max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right)), var(--measure));
+  margin-inline: auto;
+}
+
+/* The shell's root (shell.tsx). Closed cards (bio previews, the clock
+   and Berlin cards) wait beside their links, and on a phone some of them
+   reach past the screen's edge. Clipping here, below <body> so it never
+   passes to the viewport, and with clip rather than hidden, so it makes no
+   scroll container: the sticky header and identity still stick, and the
+   page can never be dragged sideways. */
+
+
+/* A list row on a touch screen: at least 44px tall, its content centred
+   in that height, so a one-line row of small text is as easy to hit as
+   a row of body text and still sits evenly. A row that wraps simply
+   grows, with 8px above and below. */
+@utility row-touch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+}
+
+/* A touch target at least 44px square around something drawn smaller (a
+   14px icon, a line of meta text): the box stays where the eye sees it
+   and only the hit area grows, so nothing moves. Only on touch screens,
+   where a fingertip, not a pointer, has to find it. */
+@utility hit-area {
+  position: relative;
+  @media (hover: none) and (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 2.75rem);
+      height: max(100%, 2.75rem);
+      translate: -50% -50%;
+    }
+  }
+}
+
+/* Squircle corners where the browser draws them; plain round elsewhere. */
+@utility corner-squircle {
+  corner-shape: superellipse(1.5);
+}
+
+/* ── Interaction states ───────────────────────────────────────────────── */
+/* Primitives style hover, press and focus through these variants instead
+   of `hover:` and `active:`, so /design can pin any state with
+   `data-demo="hover"` (or press, focus) and show it without a pointer.
+   Hover only exists where a pointer can hover, and nothing disabled
+   reacts. `group-hovered` is the same for a child of a `.group`. */
+@custom-variant hovered {
+  &[data-demo~="hover"] {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      @slot;
+    }
+  }
+}
+@custom-variant pressed {
+  &[data-demo~="press"] {
+    @slot;
+  }
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    @slot;
+  }
+}
+/* Phones and tablets with no pointer that hovers: what a fingertip needs
+   (bigger targets, press states) and a pointer does not. Desktop never
+   matches it, so nothing here changes the desktop site. */
+@custom-variant touch (@media (hover: none) and (pointer: coarse));
+@custom-variant group-hovered {
+  .group[data-demo~="hover"] & {
+    @slot;
+  }
+  @media (hover: hover) {
+    .group:hover & {
+      @slot;
+    }
+  }
+}
+

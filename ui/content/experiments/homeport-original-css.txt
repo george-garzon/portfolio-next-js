@@ -1,0 +1,965 @@
+
+
+svg.svg-icon {
+  width: 20px;
+  height: 20px;
+  fill: var(--hp-header-svg-fill);
+  color: var(--hp-header-svg-fill);
+}
+.ItemPreview-listSocialActions .ItemPreview-ActionItemWrap {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+    display: inline-flex;
+    cursor: pointer;
+    outline: none;
+}
+.ItemPreview-listSocialActions .ItemPreview-ActionItem{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 1px solid var(--hp-border-color-200);
+  background: transparent;
+  cursor: pointer;
+  transition: all .15s ease-in-out;
+  border-radius: 250px;
+}
+.ItemPreview-listSocialActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.BookFlow {
+  width: min(720px, 100%);
+  min-height: calc(100dvh - var(--header-height, 70px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  color: #202020;
+}
+
+.BookFlow__Main {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.BookFlow__Header {
+  background: var(--hp-bg-100);
+  position: sticky;
+  top: 0;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  z-index: 5;
+}
+
+.BookFlow__HeaderBack {
+  width: max-content;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--hp-text-muted);
+  font-size: 14px;
+  font-weight: 650;
+  padding: 0;
+  cursor: pointer;
+}
+
+.BookFlow__Brand {
+  color: #2f2f2f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.BookFlow__Brand span {
+  color: #8a8a8a;
+}
+
+.BookFlow__HeaderSpacer {
+  min-width: 72px;
+}
+
+.BookFlow__MobileProgress {
+  width: min(320px, 56vw);
+  margin: 14px auto 14px;
+}
+
+.BookFlow__MobileProgress div {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hp-bg-200);
+}
+
+.BookFlow__MobileProgress span {
+  display: block;
+  height: 100%;
+  min-width: 12px;
+  border-radius: inherit;
+  background: var(--accent-color);
+  transition: width 0.25s ease;
+}
+
+.BookFlow__Panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  min-height: 0;
+}
+
+.BookFlow__Panel h1 {
+  margin: 0 0 24px;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 750;
+  color: var(--hp-title-color-dark);
+  letter-spacing: 0;
+}
+
+.BookFlow__Panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hp-title-color-dark);
+}
+
+.BookFlow__Narrow {
+  max-width: 440px;
+}
+
+.BookFlow__Stepper {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.BookFlow__StepLabel {
+  display: none;
+}
+
+.BookFlow__Step {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #737373;
+  font-size: 13px;
+}
+
+.BookFlow__Step span {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 1px solid #d7d7d7;
+  background: #fff;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.BookFlow__Step p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.BookFlow__Step--active,
+.BookFlow__Step--complete {
+  color: var(--hp-title-color-dark);
+}
+
+.BookFlow__Step--active span,
+.BookFlow__Step--complete span {
+  background: #0f6bff;
+  border-color: #0f6bff;
+  color: #fff;
+}
+
+.BookFlow__CounterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  gap: 16px;
+}
+
+.BookFlow__CounterRow > div:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.BookFlow__CounterRow strong {
+  color: var(--hp-title-color-dark);
+  font-weight: 700;
+}
+
+.BookFlow__CounterRow span {
+  color: var(--hp-text-muted);
+  font-size: 13px;
+}
+
+.BookFlow__CounterRow > div:last-child {
+  display: grid;
+  grid-template-columns: 30px 24px 30px;
+  align-items: center;
+  justify-items: center;
+  gap: 6px;
+}
+
+.BookFlow__CounterRow button {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.BookFlow__CounterButton {
+  border: 1px solid var(--hp-input-border);
+  background: var(--hp-input-bg);
+  color: var(--hp-title-color-dark);
+}
+.BookFlow__CounterRow button:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+.BookFlow__CounterRow button:disabled {
+  color: #b8b8b8;
+  cursor: not-allowed;
+  background: var(--hp-input-bg);
+  border: 1px solid var(--hp-input-border);
+}
+
+.BookFlow__Divider {
+  height: 1px;
+  background: var(--hp-border-color-200);
+  margin: 18px 0;
+}
+
+.BookFlow__Field {
+  display: grid;
+  gap: 8px;
+  color: var(--hp-title-color-dark);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.BookFlow__Field input,
+.BookFlow__Field select,
+.BookFlow__Field textarea {
+  width: 100%;
+  border: 1px solid var(--hp-input-border);
+  border-radius: 6px;
+  background: var(--hp-input-bg);
+  color: var(--hp-title-color-dark);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 0 12px;
+}
+
+.BookFlow__Field input,
+.BookFlow__Field select {
+  height: 44px;
+}
+
+.BookFlow__Field textarea {
+  min-height: 112px;
+  padding: 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.BookFlow__Field input::placeholder,
+.BookFlow__Field textarea::placeholder {
+  color: var(--hp-text-muted);
+}
+
+.BookFlow__CheckboxGroup {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.BookFlow__CheckboxGroup legend {
+  margin-bottom: 10px;
+  color: var(--hp-title-color-dark);
+  font-weight: 700;
+}
+
+.BookFlow__CheckboxGroup label,
+.BookFlow__CheckPanel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hp-text-muted);
+  font-size: 14px;
+}
+
+.BookFlow__CheckboxGroup input,
+.BookFlow__CheckPanel input,
+.BookFlow__PaymentOption input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-color);
+  flex: 0 0 auto;
+}
+
+.BookFlow__CheckboxGroup .CatalogCheckbox,
+.BookFlow__CheckPanel {
+  border-radius: 6px;
+  color: var(--hp-text-muted);
+  padding: 0 8px;
+}
+
+.BookFlow__CheckboxGroup .Checkbox-label,
+.BookFlow__CheckPanel .Checkbox-label {
+  max-width: none;
+  white-space: normal;
+  color: var(--hp-text-muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.BookFlow__CabinList {
+  display: grid;
+  gap: 14px;
+}
+
+.BookFlow__CabinCard {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  min-height: 174px;
+  background-color: var(--hp-item-preview-bg);
+  border-radius: var(--hp-border-radius-sm);
+  border: 1px solid var(--hp-border-color-200);
+  overflow: hidden;
+}
+
+.BookFlow__CabinCard--selected {
+  border-color: #0f6bff;
+  box-shadow: 0 0 0 1px #0f6bff;
+}
+
+.BookFlow__CabinCard--disabled {
+  opacity: 0.52;
+}
+
+.BookFlow__CabinImage {
+  position: relative;
+  overflow: hidden;
+}
+
+.BookFlow__CabinImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.BookFlow__CabinBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  gap: 18px;
+  padding: 24px;
+}
+
+.BookFlow__CabinBody h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.BookFlow__CabinBody p {
+  max-width: 320px;
+  margin: 0;
+  color: #686868;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.BookFlow__CabinRate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  color: #777;
+  font-size: 12px;
+  text-align: right;
+}
+
+.BookFlow__CabinRate strong {
+  color: var(--hp-title-color-dark);
+  font-size: 19px;
+}
+
+.BookFlow__CabinRate em {
+  color: #171717;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.BookFlow__CabinRate button {
+  height: 42px;
+  border: 0;
+  border-radius: 6px;
+  background: #0f6bff;
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.BookFlow__CabinRate button {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.BookFlow__PassengerHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.BookFlow__PassengerHeader p,
+.BookFlow__SelectedGuest,
+.BookFlow__Secure,
+.BookFlow__ChargeNote {
+  color: var(--hp-text-muted);
+  font-size: 14px;
+}
+
+.BookFlow__SelectedGuest {
+  margin-top: 12px;
+}
+
+.BookFlow__ReviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.BookFlow__ReviewGrid section,
+.BookFlow__ReviewTotal,
+.BookFlow__PaymentOption,
+.BookFlow__CheckPanel {
+  border-radius: 8px;
+  border: 1px solid var(--hp-card-border-100);
+  background-color: var(--hp-bg-300);
+}
+
+.BookFlow__ReviewGrid section {
+  padding: 18px;
+}
+
+.BookFlow__ReviewGrid h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.BookFlow__ReviewGrid p {
+  margin: 6px 0 0;
+  color: var(--hp-text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.BookFlow__ReviewTotal {
+  margin-top: 18px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  color: var(--hp-title-color-dark)
+}
+
+.BookFlow__ReviewTotal div,
+.BookFlow__PriceSummary div,
+.BookFlow__SummaryGroup {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.BookFlow__ReviewTotal div:last-child {
+  padding-top: 12px;
+  border-top: 1px solid var(--hp-border-color-200);
+  font-size: 18px;
+}
+
+.BookFlow__Payment {
+  max-width: 720px;
+}
+
+.BookFlow__Request {
+  max-width: 760px;
+}
+
+.BookFlow__RequestHeader {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.BookFlow__RequestHeader > span {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: #f0f6ff;
+  color: #0f6bff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+}
+
+.BookFlow__RequestHeader h1 {
+  margin-bottom: 0;
+}
+
+.BookFlow__RequestHeader p,
+.BookFlow__RequestNotice {
+  margin: 0;
+  color: var(--hp-text-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.BookFlow__RequestNotice {
+  margin-bottom: 14px;
+}
+
+.BookFlow__RequestSummary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.BookFlow__RequestSummary div,
+.BookFlow__RequestCards div,
+.BookFlow__RequestSubmitted {
+  border-radius: 8px;
+  border: 1px solid var(--hp-card-border-100);
+  background-color: var(--hp-bg-300);
+}
+
+.BookFlow__RequestSummary div {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+}
+
+.BookFlow__RequestSummary span {
+  color: var(--hp-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.BookFlow__RequestSummary strong {
+  color: var(--hp-title-color-dark);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.BookFlow__RequestGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.BookFlow__RequestCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.BookFlow__RequestCards div {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+}
+
+.BookFlow__RequestCards svg {
+  color: var(--accent-color);
+}
+
+.BookFlow__RequestCards strong {
+  color: var(--hp-title-color-dark);
+  font-size: 14px;
+}
+
+.BookFlow__RequestCards p {
+  margin: 0;
+  color: var(--hp-text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.BookFlow__RequestSubmitted {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 18px;
+}
+
+.BookFlow__RequestSubmitted svg {
+  flex: 0 0 auto;
+  color: #16884f;
+}
+
+.BookFlow__RequestSubmitted strong {
+  color: var(--hp-title-color-dark);
+}
+
+.BookFlow__RequestSubmitted p {
+  margin: 4px 0 0;
+  color: var(--hp-text-muted);
+  font-size: 14px;
+}
+
+.BookFlow__Payment h2 {
+  margin-top: 26px;
+}
+
+.BookFlow__PaymentOption {
+  min-height: 64px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.BookFlow__PaymentOption--active {
+  border-color: #0f6bff;
+  box-shadow: 0 0 0 2px rgba(15, 107, 255, 0.22);
+  background: #f5f9ff;
+}
+
+.BookFlow__PaymentOption span {
+  color: #171717;
+  font-weight: 750;
+}
+
+.BookFlow__PaymentOption small {
+  grid-column: 2;
+  color: #555;
+  line-height: 1.4;
+}
+
+.BookFlow__PaymentGrid {
+  display: grid;
+  grid-template-columns: 120px 120px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.BookFlow__Field--wide,
+.BookFlow__Secure {
+  grid-column: 1 / -1;
+}
+
+.BookFlow__CardInput {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  padding: 0 12px;
+}
+
+.BookFlow__CardInput input {
+  height: auto;
+  border: 0;
+  padding: 0;
+  outline: 0;
+}
+
+.BookFlow__Secure {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 4px;
+}
+
+.BookFlow__CheckPanel {
+  min-height: 42px;
+  padding: 12px;
+  margin-top: 18px;
+}
+
+.BookFlow__ChargeNote {
+  margin: 28px 0 0;
+  text-align: center;
+  color: var(--hp-text-muted);
+}
+
+.BookFlow__PrimaryBtn {
+  width: 100%;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent-color);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 0 22px;
+  cursor: pointer;
+}
+
+.BookFlow__Footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+  margin-top: 32px;
+  padding: 14px 0 calc(18px + env(safe-area-inset-bottom));
+}
+
+.BookFlow__PrimaryBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.BookFlow__Summary {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: calc(var(--header-height, 80px) + 16px);
+  padding: 18px;
+}
+
+.BookFlow__Trip {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ececec;
+}
+
+.BookFlow__TripImage {
+  height: 56px;
+  border-radius: 6px;
+  background-image: linear-gradient(135deg, rgba(15, 107, 255, .18), rgba(25, 135, 84, .14)), url("/images/HomeportNotFoundBackground.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.BookFlow__Trip h2 {
+  margin: 0;
+  color: #171717;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.BookFlow__Trip p,
+.BookFlow__SummaryGroup span,
+.BookFlow__PriceSummary span {
+  margin: 3px 0 0;
+  color: #666;
+  font-size: 13px;
+}
+
+.BookFlow__SummaryGroup {
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.BookFlow__SummaryGroup div {
+  display: grid;
+  gap: 4px;
+}
+
+.BookFlow__SummaryGroup strong,
+.BookFlow__PriceSummary strong {
+  color: #171717;
+  font-size: 14px;
+}
+
+.BookFlow__SummaryGroup button {
+  height: 34px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: #fff;
+  color: #171717;
+  font-weight: 650;
+  padding: 0 14px;
+}
+
+.BookFlow__PriceSummary {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.BookFlow__PriceSummary h3 {
+  margin: 0 0 2px;
+  color: #171717;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.BookFlow__Total {
+  padding-top: 14px;
+  border-top: 1px solid #ececec;
+}
+
+.BookFlow__Total span,
+.BookFlow__Total strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.BookFlow__Promos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.BookFlow__Promos span {
+  border-radius: 999px;
+  background: #dcf7e6;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 5px 8px;
+}
+
+@media (max-width: 980px) {
+  .BookFlow {
+    width: 100%;
+  }
+
+  .BookFlow__Summary {
+    grid-column: auto;
+    grid-row: auto;
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .BookFlow {
+    width: 100%;
+    min-height: calc(100dvh - var(--header-height, 70px));
+    margin: 0;
+  }
+  .BookFlow__Main {
+    padding: 0 28px 104px;
+  }
+
+  .BookFlow__Panel {
+    padding: 0;
+  }
+
+  .BookFlow__Panel h1 {
+    font-size: 32px;
+    line-height: 1.12;
+  }
+
+  .BookFlow__Stepper {
+    display: none;
+  }
+
+  .BookFlow__StepLabel {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 18px;
+  }
+
+  .BookFlow__StepLabel span {
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .BookFlow__StepLabel strong {
+    color: #336d13;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .BookFlow__CabinCard,
+.BookFlow__CabinBody,
+.BookFlow__ReviewGrid,
+.BookFlow__PaymentGrid,
+.BookFlow__RequestSummary,
+.BookFlow__RequestGrid,
+.BookFlow__RequestCards {
+    grid-template-columns: 1fr;
+  }
+
+  .BookFlow__CabinImage {
+    min-height: 150px;
+  }
+
+  .BookFlow__CabinRate {
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .BookFlow__CabinRate button {
+    margin-top: 12px;
+  }
+
+  .BookFlow__Footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 14px 28px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .BookFlow__PrimaryBtn {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .BookFlow .checkout-guest-info__header,
+.BookFlow .checkout-guest-info__row {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

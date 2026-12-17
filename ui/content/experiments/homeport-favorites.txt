@@ -1,0 +1,44 @@
+"use client";
+
+import React from "react";
+import { HeartFilledIcon, HeartUnfilledIcon } from "@/components/ui/icons";
+import { useFavorites } from "@/context/FavoritesContext";
+
+export default function FavoriteToggle({
+    item,
+    className = "ItemPreview-ActionItem",
+    testId = "save-button",
+}) {
+    const { isFavorite, pendingKeys, toggleFavorite } = useFavorites();
+    const favorite = isFavorite(item);
+    const key = String(
+        item?.itinerary_id ??
+            item?.itineraryId ??
+            item?.cruise_id ??
+            item?.cruiseId ??
+            item?.item_id ??
+            item?.itemId ??
+            item?.id ??
+            ""
+    );
+    const pending = key ? pendingKeys[key] : false;
+
+    return (
+        <button
+            type="button"
+            className={className}
+            data-testid={testId}
+            data-id={
+                favorite
+                    ? "itinerary-save-cruise-button-selected"
+                    : "itinerary-save-cruise-button-unselected"
+            }
+            aria-pressed={favorite}
+            aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
+            disabled={pending}
+            onClick={() => toggleFavorite(item)}
+        >
+            {favorite ? <HeartFilledIcon /> : <HeartUnfilledIcon />}
+        </button>
+    );
+}

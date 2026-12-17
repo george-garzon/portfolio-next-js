@@ -1,0 +1,74 @@
+.demo { color: var(--fg-4); }
+.eyebrow { display: block; color: var(--fg-2); font-size: 10px; letter-spacing: .055em; text-transform: uppercase; margin-bottom: 14px; }
+.favoriteDemo { width: 100%; max-width: 400px; }
+.favoriteCard { padding: 24px; background: var(--bg-1); border: 1px solid var(--hairline-strong); border-radius: 16px; }
+.favoriteCard h2 { font-size: 22px; letter-spacing: -.03em; font-weight: 500; }
+.favoriteCard p { color: var(--fg-2); font-size: 13px; margin-top: 6px; }
+.favoriteRow { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; font-size: 12px; color: var(--fg-2); }
+.favoriteRow button { width: 44px; height: 44px; border: 1px solid var(--hairline-strong); border-radius: 50%; color: var(--fg-4); display: grid; place-items: center; cursor: pointer; }
+.favoriteRow svg { width: 22px; height: 22px; fill: currentColor; }
+.favoriteRow button[aria-pressed=true] { color: #dc2626; }
+.favoriteRow button:disabled { opacity: .45; cursor: wait; }
+.feedback { min-height: 60px; margin-top: 12px; padding: 14px; border: 1px solid var(--hairline-strong); border-radius: 10px; font-size: 12px; color: var(--fg-3); background: var(--bg-1); }
+.checkbox { display: flex; align-items: center; gap: 8px; padding: 8px; font-size: 12px; color: var(--fg-2); cursor: pointer; }
+.checkbox input { accent-color: var(--primary-text); width: 16px; height: 16px; }
+.imageReveal { width: 100%; max-width: 480px; overflow: hidden; background: var(--bg-3); }
+.imageReveal img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.listIntro { color: var(--fg-2); font-size: 13px; margin: 22px 0 8px; }
+.notes { display: grid; gap: 24px; margin: 32px 0; font-size: 14px; line-height: 1.7; }
+.notes h2 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.notes p { color: var(--fg-2); }
+.demo button:focus-visible, .demo input:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 3px; }
+.booking { width: 100%; max-width: 460px; padding: 20px; border: 1px solid var(--hairline-strong); border-radius: 18px; background: var(--bg-1); overflow: hidden; }
+.bookingTop { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--fg-2); }
+.bookingTop > span:first-child { font-weight: 600; color: var(--fg-4); }
+.booking progress { width: 100%; height: 4px; display: block; margin-block: 16px 24px; accent-color: var(--primary-text); }
+.booking h2 { font-size: 23px; letter-spacing: -.035em; line-height: 1.25; font-weight: 500; margin-bottom: 20px; }
+.counterRow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-block: 16px; border-bottom: 1px solid var(--hairline); }
+.counterRow > div:first-child { display: grid; gap: 3px; }
+.counterRow strong { font-size: 13px; font-weight: 500; }
+.counterRow small { font-size: 11px; color: var(--fg-2); }
+.counterRow > div:last-child { display: flex; align-items: center; gap: 8px; }
+.counterRow button { width: 44px; height: 44px; border: 1px solid var(--hairline-strong); border-radius: 50%; cursor: pointer; }
+.counterRow button:disabled { opacity: .3; cursor: default; }
+.counterRow output { font-size: 14px; min-width: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+.bookingField { display: grid; gap: 8px; margin-top: 20px; font-size: 12px; }
+.bookingField select { padding: 10px; background: var(--bg-2); border: 1px solid var(--hairline-strong); color: var(--fg-4); border-radius: 8px; width: 100%; min-height: 44px; }
+.bookingActions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; }
+.bookingActions button,.cabinOption button { padding: 10px 14px; min-height: 44px; font-size: 12px; background: var(--primary-a1); color: var(--primary-text); border-radius: 8px; cursor: pointer; }
+.bookingActions p { font-size: 11px; color: var(--fg-2); text-align: right; }
+.cabinList { display: grid; gap: 12px; }
+.cabinOption { display: flex; gap: 14px; padding: 12px; border: 1px solid var(--hairline-strong); border-radius: 12px; }
+.cabinOption[data-selected=true] { border-color: var(--primary-text); }
+.cabinOption img { width: 90px; height: 100px; object-fit: cover; border-radius: 7px; }
+.cabinOption h3 { font-size: 14px; font-weight: 500; }
+.cabinOption p { font-size: 11px; color: var(--fg-2); margin-block: 4px 8px; }
+.cabinOption strong { font-size: 13px; display: block; }
+.cabinOption small { font-size: 10px; display: block; color: var(--fg-2); margin-block: 4px; }
+.cabinOption button { margin-top: 6px; }
+.envelopeScene { position: relative; width: 100%; height: 340px; max-width: 440px; perspective: 1800px; isolation: isolate; }
+.envelopeBody,.envelopePocket { position: absolute; width: 86%; max-width: 340px; aspect-ratio: 840/600; top: 100px; left: 7%; perspective: 1800px; pointer-events: none; }
+.envelopeBody { z-index: 1; }
+.envelopeTurn { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 3; }
+.envelopeAddress,.envelopeBack { position: absolute; inset: 0; backface-visibility: hidden; background: #707957 url('/portfolio/studies/envelope/cover-back.png') center bottom / 100% 200%; box-shadow: 8px 18px 30px #342e2824; }
+.envelopeAddress { display: flex; align-items: center; justify-content: center; flex-direction: column; color: #f6f0e3; }
+.envelopeAddress > span { font: italic 48px Georgia,serif; }
+.envelopeAddress em { font: italic clamp(13px,3vw,23px) Georgia,serif; margin-top: 6px; }
+.envelopeAddress small { font-size: 7px; letter-spacing: .12em; margin-top: 14px; }
+.envelopeBack { transform: rotateY(180deg); }
+.envelopeInside { position: absolute; inset: 0; perspective: 1800px; }
+.envelopeLining { position: absolute; inset: 0; background: #707957 url('/portfolio/studies/envelope/inside-flap.png') center top / 100% 100%; }
+.envelopeFlap { position: absolute; inset: 0 0 auto; height: 91.5%; transform-origin: center top; background: #707957 url('/portfolio/studies/envelope/cover-back.png') center bottom / 100% 200%; mask: url('/portfolio/studies/envelope/inside-flap.png') center / 100% 100% no-repeat; }
+.envelopePocket { z-index: 3; background: url('/portfolio/studies/envelope/cover-back.png') center / 100% 100%; }
+.invitationCard { position: absolute; top: 110px; left: 12%; width: 76%; min-height: 210px; padding: 18px 14px; background: #f6f0e3; color: #50593e; text-align: center; box-shadow: 0 4px 18px #342e2824; transform-origin: center top; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.invitationCard > span { font-size: 24px; }
+.invitationCard small { font-size: 7px; letter-spacing: .1em; }
+.invitationCard h2 { font: 23px/1.1 Georgia,serif; }
+.invitationCard p { font-size: 10px; line-height: 1.5; }
+.invitationCard a { font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.envelopeControls { display: flex; justify-content: center; }
+.envelopeControls button { font-size: 12px; padding: 10px; min-height: 44px; color: var(--fg-3); cursor: pointer; }
+.sourceDetails { margin-block: 24px; }
+.sourceDetails > summary { font-size: 14px; cursor: pointer; padding-block: 12px; color: var(--fg-3); }
+@media (max-width: 420px) { .booking { padding: 14px; } .counterRow { flex-wrap: wrap; } .counterRow > div:last-child { gap: 4px; } .cabinOption { flex-direction: column; } .cabinOption img { width: 100%; height: 110px; } .invitationCard h2 { font-size: 19px; } }
+.envelopeShadow { position: absolute; inset: 0; background: url('/portfolio/studies/envelope/flap-shadow.png') center / 100% 100%; transform-origin: center top; }
