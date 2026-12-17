@@ -1,0 +1,133 @@
+/*
+ * Boarding pass measured from flighty.com/compare/airline-apps (Framer "Ticket", 805 x 356).
+ * Every length is N * --u, where --u is 1px at full size and shrinks with the container,
+ * so the ticket keeps its exact proportions at any width. Below 600px it turns on its
+ * side, as on the original.
+ */
+
+.frame {
+  container-type: inline-size;
+}
+
+.stage {
+  --u: min(1px, calc(100cqw / 805));
+  position: relative;
+  width: 100%;
+  height: calc(356 * var(--u));
+}
+
+.ticket {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(42 * var(--u));
+  width: calc(805 * var(--u));
+  height: calc(356 * var(--u));
+  padding: calc(22 * var(--u)) 0 0 calc(204 * var(--u));
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  color: #000;
+  text-align: left;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.details {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(545 * var(--u));
+  height: calc(75 * var(--u));
+}
+
+.route {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: calc(25 * var(--u));
+  width: calc(550 * var(--u));
+}
+
+.places {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(4 * var(--u));
+  white-space: pre;
+}
+
+.end {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.label,
+.value,
+.place,
+.code {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.label {
+  font-size: calc(14 * var(--u));
+  color: rgb(0 0 0 / 0.5);
+}
+
+.value {
+  font-size: calc(24 * var(--u));
+}
+
+.place {
+  font-size: calc(17 * var(--u));
+}
+
+.codes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(79 * var(--u));
+}
+
+.code {
+  font-size: calc(72 * var(--u));
+  font-weight: 700;
+}
+
+@media (max-width: 599px) {
+  /* On its side: 356 wide plus the 28px the original leaves for the shadow. */
+  .stage {
+    --u: min(1px, calc(100cqw / 384));
+    height: calc(805 * var(--u));
+  }
+
+  .ticket {
+    margin-left: calc(-14 * var(--u));
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}

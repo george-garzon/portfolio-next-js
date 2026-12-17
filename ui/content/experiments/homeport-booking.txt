@@ -1,0 +1,213 @@
+// Excerpts from src/components/Book/book_new.js: steps, sample cabin options, guest counters, and cabin selection.
+
+const steps = [
+    "Cabin guests",
+    "Select cabin",
+    "Passengers",
+    "Review",
+    "Payment",
+];
+
+const baseCabinOptions = [
+    {
+        id: "interior",
+        name: "Interior",
+        description: "Compact windowless rooms with basic amenities.",
+        price: null,
+        available: false,
+        reward: null,
+        theme: "interior",
+    },
+    {
+        id: "oceanview",
+        name: "Oceanview",
+        description: "Exterior rooms with private ocean views and natural light.",
+        price: 781,
+        available: true,
+        // reward: "Earn $210+",
+        theme: "oceanview",
+    },
+    {
+        id: "balcony",
+        name: "Balcony",
+        description: "Exterior rooms with private balcony and ocean views.",
+        price: 891,
+        available: true,
+        // reward: "Earn $230+",
+        theme: "balcony",
+    },
+    {
+        id: "suite",
+        name: "Suite",
+        description: "Spacious living areas, separate bedrooms, private balconies, and exclusive amenities.",
+        price: null,
+        available: false,
+        reward: null,
+        theme: "suite",
+    },
+];
+
+function CabinGuestsStep({ guestInfo, updateGuestCount, setGuestInfo }) {
+    const handleToggle = (id) => {
+        setGuestInfo((prev) => ({
+            ...prev,
+            [id]: cycleOptionState(normalizeOptionState(prev[id])),
+        }));
+    };
+
+    const handleOnly = (id) => {
+        setGuestInfo((prev) => ({
+            ...prev,
+            ...qualificationOptions.reduce((next, option) => {
+                next[option.id] = option.id === id ? 1 : 0;
+                return next;
+            }, {}),
+        }));
+    };
+
+    return (
+        <div className="BookFlow__Wide">
+            <h1>Cabin guests</h1>
+
+            <CounterRow
+                label="Adults"
+                helper="Age 13+"
+                value={guestInfo.adults}
+                onMinus={() => updateGuestCount("adults", "down")}
+                onPlus={() => updateGuestCount("adults", "up")}
+                disableMinus={guestInfo.adults <= 1}
+            />
+            <CounterRow
+                label="Children"
+                helper="Ages 12 and under"
+                value={guestInfo.children}
+                onMinus={() => updateGuestCount("children", "down")}
+                onPlus={() => updateGuestCount("children", "up")}
+                disableMinus={guestInfo.children <= 0}
+            />
+            <CounterRow
+                label="Infants"
+                helper="Under 1 year old"
+                value={guestInfo.infants}
+                onMinus={() => updateGuestCount("infants", "down")}
+                onPlus={() => updateGuestCount("infants", "up")}
+                disableMinus={guestInfo.infants <= 0}
+            />
+
+            <div className="BookFlow__Divider" />
+
+            <label className="BookFlow__Field">
+                <span>State of residence</span>
+                <select
+                    value={guestInfo.state}
+                    onChange={(event) => setGuestInfo((prev) => ({ ...prev, state: event.target.value }))}
+                >
+                    {states.map((state) => (
+                        <option key={state} value={state}>{state}</option>
+                    ))}
+                </select>
+            </label>
+
+            <div className="BookFlow__Divider" />
+
+            <fieldset className="BookFlow__CheckboxGroup">
+                <legend>Other qualifications to get the best fare</legend>
+                {qualificationOptions.map((option) => {
+                    const state = normalizeOptionState(guestInfo[option.id]);
+
+                    return (
+                        <CheckboxOption
+                            key={option.id}
+                            id={option.id}
+                            label={option.label}
+                            state={state}
+                            onToggle={() => handleToggle(option.id)}
+                            onOnlyClick={() => handleOnly(option.id)}
+                        />
+                    );
+                })}
+            </fieldset>
+
+            <div className="BookFlow__Divider" />
+
+            <label className="BookFlow__Field">
+                <span>Add Loyalty #.</span>
+                <input
+                    type="text"
+                    value={guestInfo.loyaltyNumber}
+                    onChange={(event) => setGuestInfo((prev) => ({ ...prev, loyaltyNumber: event.target.value }))}
+                    placeholder="+ Add a loyalty number"
+                />
+            </label>
+        </div>
+    );
+}
+
+function CounterRow({ label, helper, value, onMinus, onPlus, disableMinus }) {
+    return (
+        <div className="BookFlow__CounterRow">
+            <div>
+                <strong>{label}</strong>
+                <span>{helper}</span>
+            </div>
+            <div>
+                <button className="BookFlow__CounterButton Subtract" type="button" onClick={onMinus} disabled={disableMinus} aria-label={`Decrease ${label}`}>
+                    <Minus size={16} />
+                </button>
+                <strong>{value}</strong>
+                <button className="BookFlow__CounterButton Add" type="button" onClick={onPlus} aria-label={`Increase ${label}`}>
+                    <Plus size={16} />
+                </button>
+            </div>
+        </div>
+    );
+}
+
+function CabinSelectionStep({ cabins, selectedCabin, setSelectedCabin }) {
+    return (
+        <>
+            <h1>Select your cabin style</h1>
+            <span className="text-muted text-xs">*Room photos are for demonstration purposes.</span>
+            <div className="BookFlow__CabinList">
+                {cabins.map((cabin) => (
+                    <article
+                        key={cabin.id}
+                        className={`BookFlow__CabinCard ${selectedCabin === cabin.id ? "BookFlow__CabinCard--selected" : ""} ${!cabin.available ? "BookFlow__CabinCard--disabled" : ""}`}
+                    >
+                        <div className="BookFlow__CabinImage" aria-hidden="true">
+                            <Image
+                                src={cabinImageSrc[cabin.id]}
+                                alt=""
+                                width={420}
+                                height={348}
+                                sizes="(max-width: 768px) 100vw, 210px"
+                            />
+                        </div>
+                        <div className="BookFlow__CabinBody">
+                            <div>
+                                <h2>{cabin.name}</h2>
+                                <p>{cabin.description}</p>
+                            </div>
+                            <div className="BookFlow__CabinRate">
+                                {cabin.available ? (
+                                    <>
+                                        <span>from</span>
+                                        <strong>{currency.format(cabin.price)} / pp</strong>
+                                        <small>+ taxes & port fees</small>
+                                        {cabin.reward && <em>{cabin.reward}</em>}
+                                        <button type="button" onClick={() => setSelectedCabin(cabin.id)}>
+                                            {selectedCabin === cabin.id ? "Selected" : "Select"}
+                                        </button>
+                                    </>
+                                ) : (
+                                    <span>No cabins available</span>
+                                )}
+                            </div>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </>
+    );
+}
+

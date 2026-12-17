@@ -1,0 +1,94 @@
+"use client";
+
+import { useLayoutEffect, useRef, type ComponentPropsWithoutRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import styles from "./ImageReveal.module.css";
+
+export type ImageRevealProps = ComponentPropsWithoutRef<"div"> & {
+  duration?: number;
+  delay?: number;
+  /** Replay when scrolling back above the image. Ignored with scrub. */
+  once?: boolean;
+  /** Tie the reveal to scrolling; a number adds smoothing in seconds. */
+  scrub?: boolean | number;
+  start?: string;
+  end?: string;
+  /** Observe actual visibility for images inside horizontally translated tracks. */
+  observeVisibility?: boolean;
+};
+
+/** A full-height reveal opening from right to left. Supply image dimensions or a wrapper aspect ratio. */
+export function ImageReveal({
+  children,
+  className = "",
+  duration = 1.4,
+  delay = 0,
+  once = true,
+  scrub = false,
+  start = "top 90%",
+  end = "top 35%",
+  observeVisibility = false,
+  ...props
+}: ImageRevealProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const maskRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const wrapper = wrapperRef.current;
+    const mask = maskRef.current;
+    if (!wrapper || !mask) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    const isScrubbed = scrub !== false;
+
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      // Both anchors travel horizontally at full height. The bottom starts later
+      // and moves slightly faster so the two edges finish together.
+      gsap.set(mask, {
+        "--reveal-top": "100%",
+        "--reveal-bottom": "100%",
+        clipPath: "polygon(var(--reveal-top) 0%, 100% 0%, 100% 100%, var(--reveal-bottom) 100%)"
+      });
+      const tween = gsap.timeline({
+        delay: isScrubbed ? 0 : delay,
+        paused: observeVisibility,
+        scrollTrigger: observeVisibility ? undefined : {
+          trigger: wrapper,
+          start,
+          end,
+          scrub,
+          once: !isScrubbed && once,
+          toggleActions: once ? "play none none none" : "play none none reset"
+        }
+      });
+      const ease = isScrubbed ? "none" : "power3.inOut";
+      tween.to(mask, { "--reveal-top": "0%", duration, ease }, 0);
+      tween.to(mask, { "--reveal-bottom": "0%", duration: duration * 0.86, ease }, duration * 0.14);
+      if (observeVisibility) {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+            tween.play();
+            if (once) observer.disconnect();
+          } else if (!entry.isIntersecting && !once) {
+            tween.pause(0);
+          }
+        }, { threshold: [0, 0.2] });
+        observer.observe(wrapper);
+        return () => observer.disconnect();
+      }
+    }, wrapper);
+
+    // Also restores the fully visible image when reduced motion is enabled.
+    return () => media.revert();
+  }, [duration, delay, once, scrub, start, end, observeVisibility]);
+
+  return (
+    <div {...props} ref={wrapperRef} className={`${styles.wrapper} ${className}`}>
+      <div ref={maskRef} className={styles.mask}>
+        {children}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,313 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/editorial-0.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/editorial-1.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/editorial-2.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/editorial-3.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/editorial-4.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/editorial-5.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/editorial-6.ttf) format("truetype");
+}
+
+/* DM Sans body copy; license: /portfolio/studies/fonts/DM-Sans-OFL.txt. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/dm-sans-400.ttf) format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/dm-sans-500.ttf) format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/portfolio/studies/fonts/dm-sans-600.ttf) format("truetype");
+}
+
+.wedding {
+--ivory: #f8f4ec;
+--champagne: #d6ccbd;
+--olive: #73765c;
+--espresso: #342e28;
+--serif: "Cormorant Garamond", Georgia, serif;
+--sans: "DM Sans", Arial, sans-serif;
+width:100%; padding:24px; background:#eee8dd; color:var(--espresso); color-scheme:light; font-family:var(--sans); font-size:14px; -webkit-font-smoothing:antialiased; }
+.wedding :global(h1),.wedding :global(h2),.wedding :global(h3),.wedding :global(em){font-family:var(--serif);font-weight:400;}
+.wedding :global(p){line-height:1.9;}
+
+.wedding :global(input),
+.wedding :global(select),
+.wedding :global(textarea) {
+  font: inherit;
+  color: inherit;
+}
+.wedding :global(input),
+.wedding :global(select),
+.wedding :global(textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+.wedding :global(input:focus-visible),
+.wedding :global(textarea:focus-visible),
+.wedding :global(select:focus-visible) {
+  outline: 2px solid var(--olive);
+  outline-offset: 6px;
+}
+.wedding :global(.eyebrow) {
+  font-size: 9px;
+  letter-spacing: 0.19em;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.wedding :global(.serif-star) {
+  font-family: var(--serif);
+  font-size: 43px;
+  color: var(--olive);
+}
+.wedding :global(.stationery > span) {
+  font-size: 6px;
+  letter-spacing: 0.2em;
+}
+.wedding :global(.stationery) {
+  left: 1%;
+  bottom: 0;
+  width: 240px;
+  height: 280px;
+  background: #f8f4ec;
+  text-align: center;
+  padding: 45px 15px;
+  transform: rotate(-5deg);
+}
+.wedding :global(.stationery em) {
+  display: block;
+  margin: 32px 0;
+  font-size: 32px;
+  line-height: 1;
+}
+.wedding :global(.stationery-form) {
+  position: relative;
+  max-width: 1000px;
+  margin: 80px auto 0;
+  background: #fcfaf5;
+  padding: 50px 65px;
+  border: 1px solid #d6ccbd;
+  box-shadow: 0 20px 55px #342e2808;
+  perspective: 1000px;
+}
+.wedding :global(.stationery-header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 40px;
+}
+.wedding :global(.stationery-header .eyebrow) {
+  font-size: 8px;
+}
+.wedding :global(.stationery-header .serif-star) {
+  font-size: 27px;
+}
+.wedding :global(.stationery-mark) {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-style: italic;
+}
+.wedding :global(.form-grid) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 45px;
+}
+.wedding :global(form label),
+.wedding :global(form legend) {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  display: block;
+}
+.wedding :global(form label > span) {
+  color: var(--olive);
+}
+.wedding :global(input:not([type="checkbox"])),
+.wedding :global(select),
+.wedding :global(textarea) {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #c8c0b2;
+  border-radius: 0;
+  min-height: 46px;
+  outline-offset: 2px;
+  font-size: 11px;
+}
+.wedding :global(input::placeholder),
+.wedding :global(textarea::placeholder) {
+  color: #a49b8e;
+  font-size: 10px;
+}
+.wedding :global(select) {
+  color: #847b6d;
+}
+.wedding :global(fieldset) {
+  border: 0;
+  padding: 0;
+  margin: 35px 0;
+}
+.wedding :global(legend) {
+  padding: 0;
+}
+.wedding :global(textarea) {
+  padding-top: 15px;
+  resize: vertical;
+}
+.wedding :global(.form-bottom) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 35px;
+}
+.wedding :global(.form-bottom p) {
+  font-size: 8px;
+  color: #847b6d;
+}
+@media (max-width: 1100px) {
+  .wedding :global(.stationery) {
+    width: 190px;
+    height: 230px;
+    padding-top: 30px;
+  }
+}
+@media (max-width: 899px) {
+  .wedding :global(.stationery-form) {
+    padding: 35px;
+  }
+  .wedding :global(.stationery) {
+    width: 160px;
+  }
+}
+@media (max-width: 700px) {
+  .wedding :global(.eyebrow) {
+    font-size: 8px;
+  }
+  .wedding :global(.stationery) {
+    width: 45%;
+    height: 205px;
+    padding: 25px 8px;
+  }
+  .wedding :global(.stationery em) {
+    font-size: 26px;
+    margin: 25px 0;
+  }
+  .wedding :global(.stationery-form) {
+    padding: 25px 22px;
+    margin-top: 50px;
+  }
+  .wedding :global(.stationery-header) {
+    padding-bottom: 30px;
+    gap: 15px;
+  }
+  .wedding :global(.stationery-header .eyebrow) {
+    font-size: 6px;
+    text-align: center;
+  }
+  .wedding :global(.form-grid) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .wedding :global(.form-bottom) {
+    align-items: flex-start;
+    gap: 20px;
+    flex-direction: column;
+  }
+  .wedding :global(.form-bottom .text-link) {
+    align-self: flex-end;
+  }
+}
+.wedding :global(.cta-pill) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 48px;
+  padding: 15px 25px;
+  border: 1px solid #3e4935;
+  border-radius: 999px;
+  background: #3e4935;
+  color: var(--ivory);
+  font: 500 13px/1.3 var(--sans);
+  letter-spacing: 0.01em;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.wedding :global(.cta-pill:hover) {
+  background: #2c3626;
+  transform: translateY(-2px);
+}
+.wedding :global(.cta-pill--light) {
+  background: var(--ivory);
+  color: var(--espresso);
+  border-color: var(--ivory);
+}
+.wedding :global(.cta-pill--light:hover) {
+  background: #e7dfcf;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wedding :global(.cta-pill) {
+    transition: none;
+  }
+  .wedding :global(.cta-pill:hover) {
+    transform: none;
+  }
+}
+/* Embedding only: reserve space for the source envelope and its open flap. */
+.previewStage { min-height:520px; }
+.wedding :global(.preview-invitation){min-height:340px;}
+.wedding :global(.preview-controls){display:flex;justify-content:center;gap:12px;margin-top:24px;}
+.wedding :global(.preview-controls) button{font-size:11px;padding:10px;color:var(--olive);cursor:pointer;}
+.wedding :global(button),.wedding :global(input){font-family:inherit;}
+@media(max-width:420px){.wedding{padding:16px;} .wedding :global(.stationery-header){flex-wrap:wrap;gap:8px;}}

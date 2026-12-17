@@ -1,0 +1,101 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { motion } from "framer-motion";
+
+type Tab = {
+    label: string;
+    value: string;
+    anchorId: string;
+};
+
+type TabsProps = {
+    tabs: Tab[];
+    onChange?: (value: string) => void;
+};
+
+export default function TabsScroll({ tabs, onChange }: TabsProps) {
+    const [active, setActive] = useState(tabs[0].value);
+    const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+
+    const containerRef = useRef<HTMLDivElement>(null);
+    const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+    useEffect(() => {
+        const index = tabs.findIndex(t => t.value === active);
+        const el = tabRefs.current[index];
+
+        if (el && containerRef.current) {
+            const { offsetLeft, offsetWidth } = el;
+            setIndicator({
+                left: offsetLeft,
+                width: offsetWidth,
+            });
+        }
+    }, [active, tabs]);
+
+    const handleClick = (tab: Tab) => {
+        setActive(tab.value);
+
+        const el = document.getElementById(tab.anchorId);
+
+        if (el) {
+            el.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+        }
+
+        onChange?.(tab.value);
+    };
+
+    return (
+        <div className="relative border-b border-neutral-200 hp-border-bottom-1">
+            <div className="overflow-x-auto overflow-y-hidden">
+                <div
+                ref={containerRef}
+                className="flex items-start justify-start gap-8 whitespace-nowrap min-w-max"
+            >
+                {tabs.map((tab, i) => (
+                    <div
+                        key={tab.value}
+                        className={`flex items-center gap-8 ${i === 0 ? "ml-6" : ""}`}
+                    >
+                        <button
+                            ref={(el) => {
+                                tabRefs.current[i] = el;
+                            }}
+                            onClick={() => handleClick(tab)}
+                            className={`TabNavItem text-md transition-colors ${
+                                active === tab.value
+                                    ? "TabNavItem-active font-medium"
+                                    : "text-muted font-normal"
+                            }`}
+                        >
+                            {tab.label}
+                        </button>
+
+                        {/*{i !== tabs.length - 1 && (*/}
+                        {/*    <div className="h-6 w-px bg-neutral-200 self-center" />*/}
+                        {/*)}*/}
+                    </div>
+                ))}
+            </div>
+
+            {/* Sliding Indicator */}
+            <motion.div
+                className="absolute bottom-0 h-[3px] bg-dark-100 rounded-full"
+                animate={{
+                    x: indicator.left,
+                    width: indicator.width,
+                }}
+                transition={{
+                    type: "spring",
+                    stiffness: 400,
+                    damping: 30,
+                }}
+            />
+        </div>
+        </div>
+    );
+}
