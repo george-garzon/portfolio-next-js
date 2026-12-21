@@ -14,6 +14,7 @@ import { SkillsList } from "./skills-list";
 import { Hobbies } from "./hobbies";
 import { DiscoveryCounter } from "./discovery-counter";
 import { AIExperience } from "./ai-experience";
+import { AISkills } from "./ai-skills";
 
 const selectedProjects = projects.filter(project => !project.parent);
 const shots = projects.map(project => ({ key: project.name, src: project.image, caption: <><span className="pf-preview-heading"><Mark name={project.name} image={project.icon} symbol={project.symbol} /><strong>{project.name}</strong></span><span className="pf-preview-domain">{project.href.startsWith("https:") ? new URL(project.href).hostname.replace(/^www\./, "") : project.kind}</span><span className="pf-preview-description">{project.description}</span></> }));
@@ -88,6 +89,7 @@ export default function Portfolio({ posts }: { posts: Post[] }) {
       <WritingList posts={posts} index={4} />
       <ExperimentList index={5} />
       <AIExperience index={6} />
+      <AISkills />
       <SkillsList />
     </div>
   </div>;

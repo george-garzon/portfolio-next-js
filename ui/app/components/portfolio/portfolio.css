@@ -164,6 +164,21 @@ button.pf-section-link { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-shell *, .portfolio-shell *::before, .portfolio-shell *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+.pf-ai-skill { padding-block: 8px; font-size: 14px; line-height: 22px; }
+.pf-ai-skill-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+.pf-ai-skill-heading h3 { font-size: 15px; }
+.pf-ai-skill-heading > a, .pf-ai-skill-credit { font-size: 12px; color: var(--fg-2); }
+.pf-ai-skill-credit { margin-top: 6px; }
+.pf-ai-skill-hint { margin-block: 16px 10px; color: var(--fg-2); font-size: 13px; }
+.pf-ai-skill .docs-copy-button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px; background: var(--bg-2); color: var(--fg-4); }
+.pf-ai-skill .docs-copy-button:hover { background: var(--bg-3); }
+.pf-ai-skill .docs-copy-status { display: block; font-size: 12px; color: var(--fg-2); }
+.pf-ai-skill .docs-copy-status:not(:empty) { margin-top: 8px; }
+.pf-ai-skill .docs-copy-fallback, .pf-ai-skill-prompt pre { width: 100%; min-width: 0; padding: 12px; border-radius: 10px; background: var(--bg-2); font-family: var(--font-mono); font-size: 12px; line-height: 20px; letter-spacing: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.pf-ai-skill .docs-copy-fallback { margin-top: 8px; resize: vertical; }
+.pf-ai-skill-prompt { margin-top: 12px; }
+.pf-ai-skill-prompt summary { width: fit-content; padding-block: 6px; cursor: pointer; color: var(--fg-2); font-size: 13px; }
+.pf-ai-skill-prompt pre { margin-top: 8px; }
 .pf-work-links { display: flex; gap: 20px; align-items: center; margin-top: 24px; }
 .pf-work-links .pf-back { margin-bottom: 0; }
 .pf-inline-code { font-size: .92em; padding: 1px 4px; border-radius: 5px; background: var(--bg-2); }

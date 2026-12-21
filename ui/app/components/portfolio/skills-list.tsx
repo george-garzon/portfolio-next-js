@@ -8,5 +8,5 @@ export const skillGroups = [
 ];
 
 export function SkillsList() {
-  return <Section id="skills" title="My toolkit" index={7}><div className="pf-skill-groups">{skillGroups.map(group => <div key={group.title}><h3>{group.title}</h3><ul>{group.items.map(skill => <li key={skill}>{skill}</li>)}</ul></div>)}</div></Section>;
+  return <Section id="skills" title="My toolkit" index={8}><div className="pf-skill-groups">{skillGroups.map(group => <div key={group.title}><h3>{group.title}</h3><ul>{group.items.map(skill => <li key={skill}>{skill}</li>)}</ul></div>)}</div></Section>;
 }
