@@ -166,9 +166,8 @@ button.pf-section-link { cursor: pointer; }
 }
 .pf-ai-skill { padding-block: 8px; font-size: 14px; line-height: 22px; }
 .pf-ai-skill-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
-.pf-ai-skill-heading h3 { font-size: 15px; }
-.pf-ai-skill-heading > a, .pf-ai-skill-credit { font-size: 12px; color: var(--fg-2); }
-.pf-ai-skill-credit { margin-top: 6px; }
+.pf-ai-skill-heading h2 { font-size: 15px; }
+.pf-ai-skill-heading > a { font-size: 12px; color: var(--fg-2); }
 .pf-ai-skill-hint { margin-block: 16px 10px; color: var(--fg-2); font-size: 13px; }
 .pf-ai-skill .docs-copy-button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px; background: var(--bg-2); color: var(--fg-4); }
 .pf-ai-skill .docs-copy-button:hover { background: var(--bg-3); }
